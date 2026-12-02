@@ -1,0 +1,265 @@
+@model WebApp_Meow_MeetNewFriends.Models.ViewModels.EditActivityViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Edit Activity";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/create_activity/create_activity.css">
+    <link rel="stylesheet" href="~/css/Components/calendar.css" asp-append-version="true" />
+    
+
+}
+
+<div class="main_container">
+    <h1 class="page_title">Edit Activity</h1>
+    
+    <div class="form_card">
+        <form id="activity_form" asp-action="Edit" asp-controller="Activity" method="post" enctype="multipart/form-data">
+            
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="full_width" style="margin-bottom: 15px;">
+                <label>Activity Name <span class="error_star" id="star_activity_name">*</span></label>
+                <input type="text" id="activity_name" asp-for="Name" class="form_control" placeholder="Activity name">
+                <small id="er_activity_name" class="error_text">Please enter activity name.</small>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; gap: 20px; margin-bottom: 15px; width: 100%;">
+                
+                <div style="flex: 1;">
+                    <label>Category <span class="error_star" id="star_category">*</span></label>
+                    
+                    <input type="hidden" id="category" name="Category" value="@Model.Category" />
+                    
+                    <div class="custom-select">
+                        <div class="custom-select__trigger @(!string.IsNullOrEmpty(Model.Category) ? "has-value" : "")">
+                            <span>@(string.IsNullOrEmpty(Model.Category) ? "Select Category" : Model.Category)</span>
+                            <div class="select-arrow"></div>
+                        </div>
+                        
+                        <div class="custom-select__options">
+                            <div class="custom-select__option placeholder" data-value="">Select Category</div>
+                            @{
+                                var categories = new[] { "Music", "Sport", "Game", "Movie", "Education", "Drama", "Traveling", "Photography", "Food & Cafe", "Health", "Make Friend", "Mental Healing", "etc." };
+                            }
+                            @foreach(var cat in categories)
+                            {
+                                <div class="custom-select__option @(Model.Category == cat ? "selected" : "")" data-value="@cat">@cat</div>
+                            }
+                        </div>
+                    </div>
+                    <small id="er_activity_category" class="error_text">Please enter activity category.</small>
+                </div>
+                <div style="flex: 1;">
+                    <label>Group size</label>
+                    <input type="number" id="group_size" asp-for="MaxParticipants" class="form_control" min="1" max="9999">
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px; margin-bottom: 15px; width: 100%;">
+                <div style="flex: 1;">
+                    <label>Sign-up deadline <span class="error_star" id="star_deadline">*</span></label>
+                    <div class="date-picker-wrapper form_control">
+<input type="hidden" id="closeDateHidden" name="CloseDate" value="@Model.CloseDate.ToString("yyyy-MM-dd")" />
+<input type="text" id="signup_deadline" placeholder="dd/mm/yyyy" readonly value="@Model.CloseDate.ToString("dd/MM/yyyy")" />
+                        <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
+                        <div class="calendar" id="calendarCloseDate"></div>
+                    </div>
+                    <small id="er_sign_up_deadline" class="error_text">Please enter sign-up deadline.</small>
+                </div>
+                
+                <div style="flex: 1;">
+                    <label>Activity date <span class="error_star" id="star_date">*</span></label>
+                    <div class="date-picker-wrapper form_control">
+<input type="hidden" id="activityDateHidden" name="ActivityDate" value="@Model.ActivityDate.ToString("yyyy-MM-dd")" />
+<input type="text" id="activity_date" placeholder="dd/mm/yyyy" readonly value="@Model.ActivityDate.ToString("dd/MM/yyyy")" />
+                        <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
+                        <div class="calendar" id="calendarActivityDate"></div>
+                    </div>
+                    <small id="er_activity_date" class="error_text">Please enter activity date.</small>
+                </div>
+            </div>
+
+
+
+             <div style="display: flex; gap: 20px; margin-bottom: 15px; width: 100%;">
+
+                  <div style="display: flex; gap: 20px; margin-bottom: 15px; width: 100%;">
+
+    <div style="flex: 1;">
+        <label>Activity Start Time <span class="error_star" id="star_start_time">*</span></label>
+        <input type="hidden" id="StartTime" name="StartTime" value="@Model.StartTime.ToString("HH:mm:ss")" />
+        
+        <div class="picker-container">
+            <div class="time-trigger form_control" onclick="toggleTimePicker('picker_start')" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                <span id="trigger_start">@Model.StartTime.ToString("hh:mm tt", CultureInfo.InvariantCulture)</span>
+                <img src="~/assets/icon/clock.svg" alt="clock"/>
+            </div>
+            <div class="picker-popup" id="picker_start">
+                <div class="scroll-time-picker">
+                    <div class="picker-col" id="col-hour-start"></div>
+                    <div class="picker-col" id="col-min-start"></div>
+                    <div class="picker-col" id="col-ampm-start"></div>
+                </div>
+            </div>
+        </div>
+        <small id="er_start_time" class="error_text">Please select start time.</small>
+    </div>
+
+    <div style="flex: 1;">
+        <label>Activity End Time <span class="error_star" id="star_end_time">*</span></label>
+        <input type="hidden" id="EndTime" name="EndTime" value="@Model.EndTime.ToString("HH:mm:ss")" />
+        
+        <div class="picker-container">
+            <div class="time-trigger form_control" onclick="toggleTimePicker('picker_end')" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                <span id="trigger_end">@Model.EndTime.ToString("hh:mm tt", CultureInfo.InvariantCulture)</span>
+                <img src="~/assets/icon/clock.svg" alt="clock"/>
+            </div>
+            <div class="picker-popup" id="picker_end">
+                <div class="scroll-time-picker">
+                    <div class="picker-col" id="col-hour-end"></div>
+                    <div class="picker-col" id="col-min-end"></div>
+                    <div class="picker-col" id="col-ampm-end"></div>
+                </div>
+            </div>
+        </div>
+        <small id="er_end_time" class="error_text">Please select end time.</small>
+    </div>
+
+</div>
+                </div>
+
+            <div class="full_width" style="margin-bottom: 15px;">
+                <label>Place<span class="error_star" id="star_place">*</span></label>
+                <input type="text" id="place" asp-for="Place" class="form_control" placeholder="Place">
+                <small id="er_activity_place" class="error_text">Please enter place.</small>
+            </div>
+
+            <div class="full_width" style="margin-top: 15px ;margin-bottom: 15px; display: flex; align-items: center;">
+                <label class="toggle_switch" style="margin-bottom: 0;">
+                    <input type="checkbox" asp-for="optionCloseByMax" value="true">
+                    <span class="slider"></span>
+                </label>
+                <label style="margin: 0; cursor: pointer; color: #555; display: flex; align-items: center; height: 24px;">
+                    Close sign-ups automatically when participants reach the limit
+                </label>
+            </div>
+           
+            <div class="full_width checkbox_section" style="margin-top: 15px ;margin-left: 5px; align-items: center; display:flex;">
+                  
+                <input type="checkbox" id="age_check" value="true" @(Model.MinAge > 0 ? "checked" : "")>
+                <label class='label-checkbox'for="age_check" style="display: inline-block; margin-left: 5px; align-items: center; ">Require Minimum Age</label>
+                 
+            </div>
+
+            <div id="age_input_container" class="half-width" style="display: @(Model.MinAge > 0 ? "block" : "none"); margin-top: 15px ;margin-bottom: 10px;">
+                <label>Minimum Age</label>
+                <input type="number" style="margin-top: 5px" id="min_age_input" name="MinAge" class="form_control" 
+                       value="@(Model.MinAge > 0 ? Model.MinAge : 18)" min="1" max="99">
+            </div>
+
+            <div class="full_width" style="margin-top: 15px ;">
+                <label>Description</label>
+                <textarea class="form_control" asp-for="Description" placeholder="Describe the activity..." style="min-height: 100px; margin-top: 5px "></textarea>
+            </div>
+
+            <div class="full_width checkbox_section" style=" margin-top: 15px; display:flex; flex-direction:column"> 
+                <div style="display: flex; align-items: center;">
+                <input type="checkbox" id="q_check" name="HasQuestion" value="true" @(Model.QuestionTexts != null && Model.QuestionTexts.Any() ? "checked" : "")>
+                <label class='label-checkbox'for="q_check" style="display: inline-block; margin-left: 5px; margin-buttom: 10px">Ask a question to applicants (Max 5)</label>
+                
+            </div>
+                <div id="err_msg_no_question" class="error_text" style="margin-left: 25px;">Please add at least one question.</div>
+                
+                <div id="questions_container" class="full_width" style="margin-top: 15px; display: @(Model.QuestionTexts != null && Model.QuestionTexts.Any() ? "block" : "none");">
+                    <div id="questions_list">
+                        @if (Model.QuestionTexts != null && Model.QuestionTexts.Any())
+                        {
+                            foreach (var q in Model.QuestionTexts)
+                            {
+                                <div class="question_item" style="margin-bottom: 15px;">
+                                    <div style="display: flex; gap: 10px; align-items: center;">
+                                        <button type="button" class="btn_remove_q" style="background: #6C4ED9; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; font-weight: bold; flex-shrink: 0;">-</button>
+                                        <input type="text" name="QuestionTexts" class="form_control q_input" value="@q" placeholder="Add Question">
+                                    </div>
+                                    <small class="error_text q_error_msg" style="display: none; margin-left: 35px; color: var(--error-default);">Please enter your question.</small>
+                                </div>
+                            }
+                        }
+                    </div>
+                    <button type="button" id="btn_add_question" class="btn btn_cancel" style="padding: 8px 16px; font-size: 0.9em; margin-top: 5px; display: @(Model.QuestionTexts != null && Model.QuestionTexts.Count >= 5 ? "none" : "block");">+ Add Question</button>
+                </div>
+            </div>
+            
+            <div class="action_buttons" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 10px;">
+                <button type="button" class="btn btn_cancel" onclick="window.location.href='/Activity/Detail/@Model.Id'">Cancel</button>
+                <button type="submit" class="btn btn_next" id="btn_next">Save Changes</button>
+            </div>
+
+        </form>
+    </div> 
+</div> 
+
+@section Scripts {
+    <script src="~/js/create_activity.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/css/Components/time-picker.css" asp-append-version="true" /> }
+    <script src="~/js/custom-select.js" asp-append-version="true"></script>
+    <script src="~/js/calendar.js" asp-append-version="true"></script>
+    <script>
+        var Start = '@DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+        var End = '@DateTime.Now.AddYears(100).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+        var StartAct = '@DateTime.Now.AddDays(2).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+        createDatePicker({
+            inputId: 'activity_date',
+            hiddenId: 'activityDateHidden',
+            calendarId: 'calendarActivityDate',
+            minDate: StartAct,
+            maxDate: End
+        });
+        createDatePicker({
+            inputId: 'signup_deadline',
+            hiddenId: 'closeDateHidden',
+            calendarId: 'calendarCloseDate',
+            minDate: Start,
+            maxDate: End
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.btn_remove_q').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.question_item').remove();
+                document.getElementById('btn_add_question').style.display = 'block';
+            });
+        });
+    </script>
+
+    <script src="~/js/time-picker.js" asp-append-version="true"></script>
+    <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                buildTimePicker({
+                    pickerId: 'picker_start',
+                    hiddenId: 'StartTime',
+                    triggerId: 'trigger_start',
+                    colHourId: 'col-hour-start',
+                    colMinId: 'col-min-start',
+                    colAmpmId: 'col-ampm-start',
+                    initHour: '@Model.StartTime.ToString("hh")',
+                    initMin: '@Model.StartTime.ToString("mm")',
+                    initAmpm: '@Model.StartTime.ToString("tt")'
+                });
+
+                buildTimePicker({
+                    pickerId: 'picker_end',
+                    hiddenId: 'EndTime',
+                    triggerId: 'trigger_end',
+                    colHourId: 'col-hour-end',
+                    colMinId: 'col-min-end',
+                    colAmpmId: 'col-ampm-end',
+                    initHour: '@Model.EndTime.ToString("hh")',
+                    initMin: '@Model.EndTime.ToString("mm")',
+                    initAmpm: '@Model.EndTime.ToString("tt")'
+                });
+            });
+    </script>
+}

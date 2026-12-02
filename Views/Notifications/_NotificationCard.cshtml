@@ -1,0 +1,15 @@
+@model Notification
+<div class="left-detail">
+    <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
+</div>
+<div class="middle-detail">
+    <h2 class="event-header">@Model.Activity?.Name</h2>
+    <div class="description-noti">
+        <p class="creator">by @Model.Activity?.Creator</p> 
+        <div class="notify">
+            <p>Notify:</p>
+            <p class="notify-msg @(Model.Content == "Approved" || Model.Content == "Rejected" ? Model.Content : "")">@Model.Content</p>
+        </div>
+
+    </div>
+</div>

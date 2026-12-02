@@ -1,0 +1,66 @@
+@model ActivityCardModel
+<a asp-controller="Activity" asp-action="Detail" asp-route-id="@Model.Activity?.Id">
+    <div class="card-post">
+        <div class="left-detail">
+            <div class="status">
+                <div class="empty-circle @Model.Activity?.Status"></div>
+                <p>@Model.Activity?.Status</p>
+            </div>
+            <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
+        </div>
+
+        <div class="middle-detail">
+            <h2 class="event-header">@Model.Activity?.Name</h2>
+
+            <div class="description">
+                <p class="creator">by @Model.Creator?.UserName</p>
+
+                <div class="category-tag">
+                    <p class="tag">@Model.Activity?.Category</p>
+                </div>
+
+                <div class="deadline">
+                    <p>Sign-up Deadline</p>
+                    <p class="deadline-date">
+                        @Model.Activity?.CloseDate.ToString("dd/MM/yyyy")
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-detail">
+            <div class="description2">
+
+                <div class="group-size">
+                    <img src="~/assets/icon/Group-size.svg" />
+                    <p class="desctiption-header">Group size</p>
+                    <p class="size-require">
+                        @(Model.Activity?.Participants?.Count(p => p.Status == "Approved") ?? 0)/@Model.Activity?.MaxParticipants
+                    </p>
+                </div>
+
+                <div class="date">
+                    <img src="~/assets/icon/date.svg" />
+                    <p class="desctiption-header">Activity Date</p>
+                    <p class="activity-date">
+                        @Model.Activity?.ActivityDate.ToString("dd/MM/yyyy")
+                    </p>
+                </div>
+
+                <div class="date">
+                    <img src="~/assets/icon/clock.svg" />
+                    <p class="desctiption-header">Activity Time</p>
+                    <p class="activity-date">
+                        @Model.Activity?.TimeStart.ToString("hh:mm tt") - @Model.Activity?.TimeEnd.ToString("hh:mm tt")
+                    </p>
+                </div>
+
+                <div class="place">
+                    <img src="~/assets/icon/location.svg" />
+                    <p class="desctiption-header">Place</p>
+                    <p class="location">@Model.Activity?.Place</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</a>

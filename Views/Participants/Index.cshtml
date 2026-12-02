@@ -1,0 +1,381 @@
+@using Microsoft.EntityFrameworkCore.Infrastructure
+@{
+    ViewData["Title"] = "Participants";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/participants/participants.css" asp-append-version="true" />
+}
+
+@model Activity
+@{ 
+    var approvedCount = Model.Participants?
+        .Count(p => p.Status == "Approved");
+
+    var pendingCount = Model.Participants?
+        .Count(p => p.Status == "Pending");
+
+    var totalApplicants = Model.Participants?.Count;
+
+    var max = Model.MaxParticipants;
+
+    var approved = Model.Participants?
+        .Where(p => p.Status == "Approved")
+        .ToList() ?? new List<Participant>();
+
+    
+    var others = Model.Participants?
+        .Where(p => p.Status != "Approved")
+        .ToList();
+}
+
+
+
+<script>
+function toggleAnswer(id) {
+    var el = document.getElementById("answer-" + id);
+    var btn = document.getElementById("btn-" + id);
+
+    el.classList.toggle("hidden");
+
+    if (el.classList.contains("hidden")) {
+        btn.innerText = "Show Answer";
+    } else {
+        btn.innerText = "Hide Answer";
+    }
+}
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".approve-form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+            const formData = new FormData(form)
+            fetch(form.action, {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    
+                    const participantId = form.querySelector("input[name='participantId']").value;
+                    const card = document.getElementById("participant-" + participantId);
+                    const approvedList = document.getElementById("approved-list");
+                    const noText = approvedList.querySelector(".no-participant");
+                    if (noText) {
+                        noText.remove();
+                    }
+                    approvedList.appendChild(card);
+                    const status = card.querySelector(".status");
+                    if (status) {
+                        status.textContent = "Approved";
+                    }
+                    const btnSection = card.querySelector(".ap-rj");
+                    if (btnSection) {
+                        btnSection.innerHTML = "<p class='status'>Approved</p>";
+                    }
+
+                    if (data.rejectedIds && data.rejectedIds.length > 0) {
+                        data.rejectedIds.forEach(function(id) {
+                            const card = document.getElementById("participant-" + id);
+                            if (!card) return;
+                            const btnSection = card.querySelector(".ap-rj");
+                            if (btnSection) {
+                                btnSection.innerHTML = "<p class='status'>Rejected</p>";
+                            }
+                            const pendingCount = document.getElementById("pending-count");
+                            pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+                            });
+                    }
+
+                    const approvedCount = document.getElementById("approved-count");
+                    const pendingCount = document.getElementById("pending-count");
+                    approvedCount.textContent = parseInt(approvedCount.textContent) + 1;
+                    pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+
+                    const groupSize = document.getElementById("group-size");
+                    groupSize.textContent = parseInt(groupSize.textContent) + 1;
+
+                    const statusBar = document.getElementById("activity-status");
+                    const statusText = document.getElementById("activity-status-text");
+                    statusText.textContent = data.activityStatus;
+                    statusBar.classList.remove("open", "closed");
+                    statusBar.classList.add(data.activityStatus.toLowerCase());
+                }
+            });
+        });
+    });
+});
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".reject-form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+
+                    const participantId = form.querySelector("input[name='participantId']").value;
+                    const card = document.getElementById("participant-" + participantId);
+                    const pendingList = document.getElementById("pending-list");
+                    pendingList.appendChild(card);
+                    const btnSection = card.querySelector(".ap-rj");
+                    if (btnSection) {
+                        btnSection.innerHTML = "<p class='status'>Rejected</p>";
+                    }   
+
+                    const pendingCount = document.getElementById("pending-count");
+                    pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+                }
+            });
+        });
+    });
+});
+</script>
+
+<div class='body'>
+<div class='participants'>
+    <h3 class='text-head'>Activity Detail</h3>
+    <div class='activity-detail-container'>
+        <div class='activity-detail-top'>
+        <div id="activity-status" class="status-bar @(Model.Status?.ToLower())">
+            <div class="empty-circle"></div>
+            <p class="text-p2" id="activity-status-text">@Model.Status</p>
+        </div>
+        @if (@Model.Status!="Closed"){
+        <a asp-controller="Activity" 
+        asp-action="Edit" 
+        asp-route-id="@Model.Id">
+        <img class="edit-button" 
+            src="~/assets/icon/parti-edit-icon.svg" 
+            alt="edit" />
+        </a>
+        }
+        </div>
+        <div class='activity-detail-i'>
+            @if (@Model.Status!="Closed"){
+            <a asp-controller="Activity" asp-action="UploadPicture" asp-route-id="@Model.Id">
+                <img class="act-pic" 
+                        src="@(Model?.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))" 
+                        alt="activity pic" />
+            </a>}
+            else{
+                <img class="act-pic" 
+                        src="@(Model?.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))" 
+                        alt="activity pic" />
+            }
+            <div class='activity-detail-ii'>
+                <div class='activity-detail-info'>
+                    <div class='activity-detail-info-left'>
+                        <p class='text-head'>@Model.Name</p>
+
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="by-user">
+                        by @Model.Creator?.UserName
+                        </a> 
+                        <p class='cat-tag'>@Model.Category</p>
+                        <div class='info-container'>
+                            <p class='text-p1'>Sign-up deadline</p>
+                            <p class='text-p2'>@Model.CloseDate</p>
+                        </div>
+                    </div>
+                    <div class='activity-detail-info-right'>
+                        <div class='info-container'>
+                            <img class='info-icon'src="~/assets/icon/group-size.svg" alt="group-size-icon" />
+                            <p class='text-p1'>Group size</p>
+                            <p class='text-p2'>
+                                <span id="group-size">@approvedCount</span>/@Model.MaxParticipants
+                            </p>
+
+                        </div>
+                        <div class='info-container'>
+                            <div class="banner">
+                                <img class='info-icon' src="~/assets/icon/date.svg" alt="date-icon" />
+                                <p class='text-p1'>Activity date</p>
+                            </div>
+                                <div class='value'>
+                                <p class='text-p2'>@Model.ActivityDate</p>
+                            </div>
+                        </div>
+                        <div class="info-container">
+                            <div class="banner">
+                                <img class='info-icon' src="~/assets/icon/clock.svg" />
+                                <p class="text-p1">Activity Time</p>
+                            </div>
+                            <div class='value'>
+                            <p class="text-p2">
+                                @Model.TimeStart.ToString("hh:mm tt") - @Model.TimeEnd.ToString("hh:mm tt")
+                            </p>
+                            </div>
+                        </div>
+                        <div class='info-container-place'>
+                            <div class="banner">
+                                <img class='info-icon'src="~/assets/icon/place.svg" alt="place-icon" />
+                                <p class='text-p1'>Place</p>
+                            </div>
+                                <div class='value'>
+                                <p class='text-p2'>@Model.Place</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class='activity-detail-description'>
+                    <p class='text-p1'>Detail</p>
+                    <div class='activity-detail-description-container'>
+                        <p class='text-p2'>@(Model.Description ?? "There are no additional details for this activity.")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div class='participants-container'>
+        <div class='approved-participants'>
+            <h3 class='text-p0'>
+                Participants (<span id="approved-count">@approvedCount</span>/@max)
+            </h3>
+            <div class='participants-list' id="approved-list">
+                @if (approved.Any())
+                {
+                @foreach (var p in approved)
+                {
+                        
+                <div class="participant-card" id="participant-@p.Id">
+                    <div class='participant-card-i'>
+                    <div class='participant-info'>
+                        @{
+                            var profileImage = string.IsNullOrEmpty(p.User?.ProfilePicture)
+                            ? Url.Content("~/assets/image/profile-default.png")
+                            : p.User.ProfilePicture;
+                        }
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        <img src="@profileImage" class="profile-img" />
+                        </a> 
+                    
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        @p.User?.UserName
+                        </a>                   
+                    </div>
+                    <div class='answer-section'>
+                    @if (Model.Question != null)
+                    {
+                        <button class='show-answer'id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
+                    }
+                    </div>
+                    <div class='ap-rj'>
+                        <p class='status'>@p.Status</p>
+                    </div>
+                    </div>
+                    @if (Model.Question != null){
+                    <div class='ans-container hidden'id="answer-@p.Id">
+                        @if (Model.Question != null){
+                            @for (int i = 0; i < Model.Question.Count; i++)
+                        {
+                            <div class='QnA'>
+                                <p class='text-p1'>@Model.Question[i]</p>
+                                <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
+                            </div>
+                        }
+                        }
+                        
+                        </div>
+                    }
+                    </div>
+                }
+                }
+                else
+                {
+                <p class='text-p1 no-participant'>No participant</p>                
+                }
+            </div>
+        </div>
+
+        <div class='pending-participants'>
+        <h3 class='text-p0'>
+            Join requests (<span id="pending-count">@pendingCount</span>)
+        </h3>
+        <div class='participants-list' id="pending-list">
+        @if (others != null && others.Any())
+        {
+            @foreach (var p in others)
+            {
+
+                <div class="participant-card " id="participant-@p.Id">
+                    <div class='participant-card-i'>
+                    <div class='participant-info'>
+                        @{
+                            var profileImage = string.IsNullOrEmpty(p.User?.ProfilePicture)
+                            ? Url.Content("~/assets/image/profile-default.png")
+                            : p.User.ProfilePicture;
+                        }
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        <img src="@profileImage" class="profile-img" />
+                        </a> 
+
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                            @p.User?.UserName
+                        </a> 
+                    </div>
+                    <div class='participant-card-btn'>
+                        <div class='answer-section'>
+                        @if (Model.Question != null)
+                        {   
+                            <button class='show-answer' id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
+                        }
+                        </div>
+                    @if (p.Status == "Pending")
+                    {
+                    <div class='ap-rj'>
+                    <form asp-action="Approve" method="post"class="approve-form">
+                        <input type="hidden" name="participantId" value="@p.Id" />
+                        <button type="submit" class='approve-btn'>Approve</button>
+                    </form>
+                    <form asp-action="Reject" method="post" class='reject-form'>
+                        <input type="hidden" name="participantId" value="@p.Id" />
+                        <button type="submit" class='reject-btn'>Reject</button>
+                    </form>
+                    </div>
+                    }
+                    else
+                    {
+                        <p class='status'>@p.Status</p>
+                    }
+                    </div>
+                    </div>
+                    @if (Model.Question != null){
+                    <div class='ans-container hidden'id="answer-@p.Id">
+                            @for (int i = 0; i < Model.Question.Count; i++)
+                        {
+                            <div class='QnA'>
+                                <p class='text-p1'>@Model.Question[i]</p>
+                                <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
+                            </div>
+                        }
+                            </div>
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <p class='text-p1'>No join requests</p>
+        }
+        </div>
+        </div>
+    </div>
+    <div class='end-button'>
+        <a asp-controller="Activity"asp-action="Detail" asp-route-id="@Model.Id" class="btn-back">Back</a>
+    </div>
+</div>
+</div>

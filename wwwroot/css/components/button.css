@@ -1,0 +1,47 @@
+    .btn {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: inherit;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+
+    box-sizing: border-box;
+    }
+
+  .btn-purple {
+    background: #614EB2;
+    color: white;
+  }
+
+  .btn-purple:hover{
+    background: var(--primary-darker);
+  }
+  
+  .btn-white {
+    background: white;
+    color: #614EB2;
+  }
+
+  .btn-white:hover{
+    background: var(--grey-default);
+  }
+
+  .btn-red {
+    background: white;
+    color: var(--error-default);
+  }
+
+  .btn-red:hover{
+    background: var(--grey-default);
+  }

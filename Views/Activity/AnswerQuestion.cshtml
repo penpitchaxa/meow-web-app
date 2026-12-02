@@ -1,0 +1,157 @@
+@{
+    ViewData["Title"] = "Answer Question";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/detail/detail.css" asp-append-version="true">
+}
+
+@model WebApp_Meow_MeetNewFriends.Models.ViewModels.ActivityDetailViewModel
+@{
+    var approvedCount = Model.Activity.Participants?.Count(p => p.Status == "Approved") ?? 0;
+}
+
+<!-- Main -->
+<main class="container">
+
+<!-- Activity Detail -->
+<h2>Activity Detail</h2>
+<section class="card">
+
+  <div class="activity">
+
+    <!-- LEFT -->
+    <div class="activity-left">
+        <img class="activity-img" 
+                src="@(Model?.Activity.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))" 
+                alt="activity pic" />
+    </div>
+
+    <!-- RIGHT -->
+    <div class="activity-right">
+
+        <!-- TOP -->
+        <div class="activity-top">
+
+        <!-- LEFT : main info -->
+        <div class="activity-info">
+            <h2>@Model!.Activity.Name</h2>
+            <p><a style="text-decoration:none" asp-controller="Profile" asp-action="Index" asp-route-username="@Model!.Activity.Creator.UserName">
+                by @Model!.Activity.Creator.UserName </a></p>
+            <span class="tag">@Model!.Activity.Category</span>
+
+            <p class="meta">
+            <span class="label">Sign-up Deadline</span>
+            <span class="value">@Model!.Activity.CloseDate</span>
+            </p>
+
+        </div>
+
+        <!-- RIGHT : meta info -->
+        <div class="activity-meta">
+
+            <p class="meta">
+            <img src="/assets/icon/group-size.svg" alt="Group size"/>
+            <span class="label">Group size</span>
+            <span class="value"> @approvedCount/@Model.Activity.MaxParticipants</span>
+            </p>
+
+            <p class="meta">
+            <img src="/assets/icon/date.svg" alt="Date"/>
+            <span class="label">Activity Date</span>
+            <span class="value">@Model.Activity.ActivityDate</span>
+            </p>
+
+            <p class="meta">
+            <img src="/assets/icon/place.svg" alt="Location"/>
+            <span class="label">Place</span>
+            <span class="value">@Model.Activity.Place</span>
+            </p>
+
+        </div>
+
+    </div>
+
+      <!-- BOTTOM -->
+      <div class="activity-bottom">
+        <p class="meta"><span class="label">Detail</span></p>
+        <div class="detail-box">@(Model.Activity.Description ?? "There are no additional details for this activity.")</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Question -->
+<form id="answerForm" method="post" asp-action="SubmitAnswer" asp-controller="Activity" novalidate>
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="activityId" value="@Model.Activity.Id" />
+
+    <section class="card">
+        <h2>Questions for Applicants</h2>
+        
+    @if (Model.Activity.Question != null)
+    {
+        foreach (var question in Model.Activity.Question)
+        {
+            <div class="comment-box" style="margin-bottom: 10px;"> 
+                <div class="detail">
+                    <p class="label" style="cursor: Default;">@question</p>
+                    <input type="text" name="answers" placeholder="Answer the question here" required/>
+                    <span class="error-msg">Please enter an answer</span>
+                </div>
+            </div>
+        }
+    }
+    </section>
+
+    <div class="actions mt-4">
+        <partial name="Components/_Button" model='("Submit", "btn-purple", (string?)null,"submit")' />
+    </div>
+</form>
+
+</main>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById('answerForm');
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                let inputs = form.querySelectorAll('input[name="answers"]');
+                let isAllValid = true;
+
+                inputs.forEach(function (input) {
+                    let container = input.closest('.detail');
+                    let errorMsg = container.querySelector('.error-msg');
+
+                    if (input.value.trim() === '') {
+                        isAllValid = false;
+                        if (errorMsg) errorMsg.style.display = 'block';
+                        input.style.border = '1px solid var(--error-default)';
+                    }
+                });
+
+                if (!isAllValid) {
+                    e.preventDefault();
+                }
+            });
+
+            let answerInputs = form.querySelectorAll('input[name="answers"]');
+            answerInputs.forEach(function (input) {
+                input.addEventListener('input', function () {
+                    if (this.value.trim() !== '') {
+                        this.style.border = '';
+                        let container = this.closest('.detail');
+                        let errorMsg = container.querySelector('.error-msg');
+                        if (errorMsg) errorMsg.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+}

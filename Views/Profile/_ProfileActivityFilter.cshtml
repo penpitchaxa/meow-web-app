@@ -1,0 +1,6 @@
+@model ViewProfileActivity
+
+@foreach (var item in Model.MyActivityCardProfile)
+{
+    <partial name="_ProfileActivityCard" model="item" />
+}

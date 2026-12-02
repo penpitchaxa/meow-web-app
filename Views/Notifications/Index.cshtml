@@ -1,0 +1,39 @@
+@model NotifyModel
+@{
+    ViewData["Title"] = "Notification Page";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="~/css/notification/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
+
+}
+
+<div class="page">
+    <div class="feed-container">
+        <div class="header">
+            <h1>Notifications</h1>
+            <button class="readall" onclick="readall(event)">read all</button>
+        </div>
+        <div class="feed-post">
+            @foreach (var item in @Model.CardNotifications)
+            {
+                <a href="@Url.Action("Detail", "Activity", new { id = item.ActivityId })"
+                       onclick="goread(event, @item.Id, this.href)">
+                    <div class="card-post @(item.StatusRead ? "read" : "unread")" id="noti-@item.Id">
+                        <partial name="_NotificationCard" model="item" />
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+
+</div>
+@section Scripts {
+    <script src="~/js/noticardread.js" asp-append-version="true"></script>
+}

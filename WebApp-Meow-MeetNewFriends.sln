@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApp-Meow-MeetNewFriends", "WebApp-Meow-MeetNewFriends.csproj", "{D7102564-8E0F-654A-DEB9-4F2D40CFA12C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D7102564-8E0F-654A-DEB9-4F2D40CFA12C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7102564-8E0F-654A-DEB9-4F2D40CFA12C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7102564-8E0F-654A-DEB9-4F2D40CFA12C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7102564-8E0F-654A-DEB9-4F2D40CFA12C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D2E0BA40-0068-4D92-893F-26A37112750D}
+	EndGlobalSection
+EndGlobal

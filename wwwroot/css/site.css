@@ -1,0 +1,155 @@
+@import "components/button.css";
+
+:root {
+    /* ================= PRIMARY ================= */
+    --primary-subtle: #EAE6FA;
+    --primary-lighter: #C9BEF5;
+    --primary-default: #6C4ED9;
+    --primary-darker: #2C1E6F;
+
+    /* ================= Text ================= */
+    --primary-text-header: #2C1E6F;
+    --primary-text-body: #6C4ED9;
+    --primary-text: #614EB2;
+
+
+    /* ================= GREYSCALE ================= */
+    --grey-subtle: #F8F9FB;
+    --grey-default: #EDEBED;
+    --grey-darker: #4E4749;
+
+    --text-header: #0B0B0B;
+    --text-body: #2C2628;
+    --text-subtitle: #5E5658;
+    --text-caption: #9A9396;
+
+
+    /* ================= ERROR ================= */
+    --error-default: #E24333;
+    
+    /* ================= WARNING ================= */
+    --warning-default: #F5C116;
+
+    /* ================= SUCCESS ================= */
+    --success-default: #27B67A;
+}
+.main {
+    margin: 0;
+    padding: 0;
+}
+/* Default body font */
+body {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+    background-color: var(--primary-subtle);
+    padding: 0px;
+    margin: 0px;
+}
+
+p,button,input,label,span,textarea{
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+    color: var(--primary-text-header);
+    font-weight: 700;
+}
+
+.navbar {
+    background-color: #614EB2;
+    margin: 0px;
+    padding: 1rem 2rem;
+    color: #FAF8FF;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1000;
+    position: fixed;
+    width: 100%;
+    box-sizing: border-box; 
+}
+
+/* Logo / Brand Title */
+.navbar-brand {
+    font-family: 'Lilita One','Noto Sans Thai', cursive;
+    display: flex;
+    align-items: center;
+    column-gap: 0.5rem;
+    text-decoration: none;
+    color: #FAF8FF;
+    font-size: 1.5em;
+}
+
+.logo {
+    height: 1.5em;
+    width: auto;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    column-gap: 1rem;
+}
+
+.navbar-nav button{
+    background-color: transparent;
+    border: none;
+    color: #FAF8FF;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.nav-button {
+    background-color: #FAF8FF;
+    border-radius: 1rem;
+    padding: 0.5rem 1.5rem;
+    text-decoration: none;
+    font-weight: 1000;
+}
+
+.nav-icon {
+    font-size: 1rem;
+    color: #FAF8FF;
+    text-decoration: none;
+}
+
+.nav-icon img {
+    height: 1.5em;
+    width: auto;
+}
+
+/* Buttons */
+.btn-primary {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+/* Card titles */
+.card-title {
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+.nav-icon.noti {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon.noti .notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: red;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}

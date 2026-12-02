@@ -1,0 +1,26 @@
+@using Microsoft.CodeAnalysis.CSharp.Syntax
+@model (string Text, string Variant, string? Url, string Type)
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/components/button.css" asp-append-version="true" />
+}
+
+@if (!string.IsNullOrEmpty(Model.Url))
+{
+  <!-- link -->
+  <a href="@Model.Url"
+     class="btn @Model.Variant">
+    @Model.Text
+  </a>
+}
+else
+{
+  <!-- button -->
+  <button type="@Model.Type"
+          class="btn @Model.Variant">
+    @Model.Text
+  </button>
+}

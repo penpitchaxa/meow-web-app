@@ -1,0 +1,46 @@
+@model ViewProfileActivity
+@using Microsoft.AspNetCore.Identity
+@using WebApp_Meow_MeetNewFriends.Models;
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Profile Page";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="~/css/profile/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
+
+}
+
+<div class="page">
+    <div class="feed-container">
+        <div class="profile-div">
+            <div class="profile-card">
+                <partial name="_ProfileCard" />
+            </div>
+        </div>
+
+        <div class="filter">
+            <button class="filter-tag" id="Myactivity" onclick="loadActivity('Myactivity', this)">Owner Activity</button>
+            <button class="filter-tag" id="Othersactivity" onclick="loadActivity('Othersactivity', this)">Joined
+                Activity</button>
+        </div>
+        <div class="feed-post" id="feed-post" data-user-username="@Model?.User?.UserName"
+                 data-user-id="@Model?.User?.Id">
+
+        </div>
+        <div class="add-post">
+            <a href="/Activity/Create" class="add-circle">
+                <img src="~/assets/icon/add.svg" alt="plus-icon" /> 
+            </a>
+        </div>
+    </div>
+
+</div>
+
+    <script type="text/javascript" src="/js/useractivity.js"></script>

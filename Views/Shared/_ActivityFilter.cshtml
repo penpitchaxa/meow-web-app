@@ -1,0 +1,6 @@
+@model ViewUserModelActivity
+
+@foreach (var item in Model.ActivityCardModel)
+{
+    <partial name="_ActivityCard" model="item" />
+}

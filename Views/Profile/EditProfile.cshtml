@@ -1,0 +1,119 @@
+@model EditProfileViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Account/register.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Components/calendar.css" asp-append-version="true" />
+}
+
+<div class="register-container">
+    <div class="auth-card">
+        <h1>Edit Profile</h1>
+
+        <form asp-controller="Profile" asp-action="EditProfile" method="post">
+
+            <div class="form-group">
+                <label asp-for="Username">Username</label>
+                <input asp-for="Username" maxlength="20" class="form-input" placeholder="Username" />
+                <span asp-validation-for="Username" class="field-error"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="FirstName">First name</label>
+                    <input asp-for="FirstName" class="form-input" placeholder="First name" />
+                    <span asp-validation-for="FirstName" class="field-error"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="LastName">Last name</label>
+                    <input asp-for="LastName" class="form-input" placeholder="Last name" />
+                    <span asp-validation-for="LastName" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-row form-row-three">
+                <div class="form-group">
+                    <label>Gender</label>
+                    <input type="hidden" asp-for="Gender" id="genderInput" />
+                    <div class="custom-select" id="genderSelect">
+                        <div class="custom-select__trigger">
+                            <span id="genderLabel">Gender</span>
+                            <img src="../../assets/icon/arrow-down.svg" class="select-arrow" />
+                        </div>
+                        <div class="custom-select__options">
+                            <div class="custom-select__option placeholder">Gender</div>
+                            <div class="custom-select__option" data-value="Male">Male</div>
+                            <div class="custom-select__option" data-value="Female">Female</div>
+                            <div class="custom-select__option" data-value="Not defined">Not defined</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="BirthDay">Birth date</label>
+                    <div class="date-picker-wrapper form-input" style="padding: 0.45rem;">
+                        <input type="hidden" asp-for="BirthDay" id="birthDayHidden" />
+                        <input type="text" id="birthDay" placeholder="dd/mm/yyyy" readonly />
+                        <span class="input-icon" id="birthDayIcon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
+                        <div class="calendar" id="calendar"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="PhoneNumber">Phone number</label>
+                    <input asp-for="PhoneNumber" class="form-input" placeholder="Phone number" maxlength="10" minlength="10" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')"/>
+                    <span asp-validation-for="PhoneNumber" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">E-mail</label>
+                <input asp-for="Email" class="form-input" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Pick your interest</label>
+                <div class="interest-grid">
+                    @foreach (var interest in new[] { "Sport","Education","Music","Drama","Game","Movie",
+                            "Mental Healing","Traveling","Photography","Health","Make Friend","Food & Cafe","etc."})
+                    {
+                        <label
+                            class="interest-tag @(Model.SelectedInterests != null && Model.SelectedInterests.Contains(interest) ? "selected" : "")">
+                            <input type="checkbox" name="SelectedInterests" value="@interest" hidden
+                            @(Model.SelectedInterests != null && Model.SelectedInterests.Contains(interest) ? "checked" : "") />
+                            <span>@interest</span>
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+            <div class="form-actions">
+                <button type="submit" class="auth-button next-button">Save</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/js/Account/register.js" asp-append-version="true"></script>
+    <script src="~/js/custom-select.js" asp-append-version="true"></script>
+    <script src="~/js/calendar.js" asp-append-version="true"></script>
+    <script>
+            var maxAllowedDate = '@DateTime.Now.AddYears(-15).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+            createDatePicker({
+                inputId: 'birthDay',
+                hiddenId: 'birthDayHidden',
+                calendarId: 'calendar',
+                minDate: '1900-01-01',
+                iconId: 'birthDayIcon',
+                maxDate: maxAllowedDate
+            });
+    </script>
+}

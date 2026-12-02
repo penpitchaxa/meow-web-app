@@ -1,0 +1,119 @@
+.picker-container {
+    position: relative;
+}
+
+.time-trigger {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1.5px solid var(--primary-default);
+    border-radius: 12px;
+    font-size: 15px;
+    color: #3d2d7a;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.time-trigger:hover {
+    border-color: #6c47d8;
+    box-shadow: 0 0 0 3px rgba(108, 71, 216, 0.1);
+}
+
+.picker-popup {
+    position: absolute;
+    z-index: 999;
+    margin-top: 6px;
+    display: none;
+    left: 0;
+}
+
+.picker-popup.open {
+    display: block;
+}
+
+.scroll-time-picker {
+    display: flex;
+    background: #ffffff;
+    border: 1.5px solid #e0d9f5;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(108, 71, 216, 0.14);
+    overflow: hidden;
+    width: 210px;
+    padding: 8px 0;
+}
+
+.picker-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 264px;
+    overflow: hidden;
+}
+
+.picker-col + .picker-col {
+    border-left: 1px solid #ede8fb;
+}
+
+.picker-scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: scroll;
+    height: 100%;
+    width: 100%;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    padding: 110px 0;
+}
+
+.picker-scroll::-webkit-scrollbar { display: none; }
+
+.picker-item {
+    flex-shrink: 0;
+    height: 44px;
+    width: calc(100% - 8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #9e96b8;
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: color 0.15s;
+    user-select: none;
+    border-radius: 8px;
+    margin: 0 4px;
+}
+
+.picker-item:hover { color: #6c47d8; }
+
+.picker-item.selected {
+    background: #e8e8e8;
+    color: #1a1a2e;
+    font-weight: 700;
+}
+
+.picker-col::before,
+.picker-col::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 88px;
+    z-index: 2;
+    pointer-events: none;
+}
+.picker-col::before {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.96), transparent);
+}
+.picker-col::after {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(255,255,255,0.96), transparent);
+}

@@ -1,0 +1,355 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    padding: 0px 0px 0px 0px;
+    background-color: var(--primary-subtle);
+
+
+}
+
+.main_container {
+    width: 100%;
+   
+
+    max-width: 800px;
+    margin: 40px auto;
+    
+}
+ .toggle_switch { 
+    position: relative; 
+    display: inline-block; 
+    width: 44px; 
+    height: 24px; 
+    margin-right: 10px;
+
+}
+        .toggle_switch input {
+             opacity: 0; 
+             width: 0; 
+             height: 0; }
+
+        .slider { position: absolute; 
+            cursor: pointer; 
+            top: 0; left: 0; 
+            right: 0; bottom: 0;
+             background-color: #ccc; 
+             transition: .4s; 
+             border-radius: 24px; }
+        .slider:before { 
+            position: absolute; 
+            content: ""; 
+            height: 18px; 
+            width: 18px; 
+            left: 3px; 
+            bottom: 3px; 
+            background-color: white; 
+            transition: .4s; 
+            border-radius: 50%; }
+       
+        input:checked + .slider { background-color: #6C4ED9; } 
+        input:checked + .slider:before { transform: translateX(20px); }
+        
+        .checkbox_section input[type="checkbox"] {
+            width: 18px;  
+            height: 18px;
+            cursor: pointer;
+            margin: 0;
+            accent-color: var(--primary-default) ; 
+            vertical-align: middle; 
+        }
+
+.page_title {
+    color: var(--primary-text-header);
+    margin-bottom: 25px;
+    padding-top: 4rem;
+}
+
+.form_card {
+    background-color: rgb(255, 255, 255);
+    padding: 2em 2em; 
+    border-radius: 20px;
+    box-shadow: 0 0 8px var(--primary-default);
+ 
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.full_width {
+    width: 100%;
+}
+
+.half_width {
+    width: calc(50% - 10px);
+}
+
+.col_item {
+    flex: 1;          
+    min-width: 150px; 
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary-text-body);
+}
+.label-checkbox {
+    display: block;
+    margin-bottom: 0%;
+    color: var(--primary-text-body);
+}
+
+.form_control {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: white;
+    border: 1px solid var(--primary-default);
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    
+}
+.form_control.error_border,
+.custom-select__trigger.error_border,
+.date-picker-wrapper.error_border,
+.time-trigger.error_border {
+    border-color: var(--error-default) !important;
+}
+.time-trigger{
+ width: 100%;
+    padding: 12px 16px;
+    background-color: white;
+    border: 1px solid var(--primary-default);
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.form_control:focus {
+    border-color: var(--primary-default);
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+.custom-select {
+    position: relative;
+    width: 100%;
+    user-select: none;
+}
+
+.custom-select__trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px; 
+    border: 1px solid var(--primary-default);
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #aaa; 
+    transition: all 0.2s;
+}
+
+.custom-select__trigger.has-value {
+    color: #3a3a6e;
+}
+
+.custom-select.open .custom-select__trigger {
+    border-color: var(--primary-default);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+.select-arrow {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236C4ED9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.custom-select.open .select-arrow {
+    transform: rotate(180deg);
+}
+
+
+.custom-select__options{
+    display: none; 
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--primary-default);
+    border-radius: 12px;
+    z-index: 1000; 
+    overflow-y: auto;
+    max-height: 250px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding-right: 8px;
+    scrollbar-width: thin; 
+    scrollbar-color: #d8d0fc transparent;
+}
+
+.custom-select.open .custom-select__options {
+    display: block;
+}
+
+.custom-select__option {
+    padding: 10px 16px;
+    color: #3a3a6e;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.15s;
+}
+
+.custom-select__option:hover {
+    background: #f0eeff;
+}
+
+.custom-select__option.selected {
+    background: #e8e0ff;
+    font-weight: 600;
+}
+
+
+.custom-select__options::-webkit-scrollbar {
+    width: 4px; 
+}
+
+
+.custom-select__options::-webkit-scrollbar-track {
+    background: transparent; 
+    margin: 8px 0; 
+}
+
+
+.custom-select__options::-webkit-scrollbar-thumb {
+    background-color: #d8d0fc;
+    border-radius: 10px;
+    
+}
+
+
+.custom-select__option.placeholder {
+    display: none;
+}
+
+
+textarea.form_control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.radio_header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    color: var(--primary-default);
+}
+
+
+
+.action_buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px; 
+    width: 100%;
+}
+
+.btn {
+    padding: 12px 32px;
+    border-radius: 12px; 
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+
+.btn_cancel {
+    background-color: white;
+    color: var(--primary-text-header);
+    border: 1px solid var(--primary-lighter); 
+}
+
+.btn_cancel:hover {
+    background-color: var(--primary-subtle);
+}
+
+.btn_next {
+    background-color: var(--primary-default);
+    color: white;
+    box-shadow: 0 4px 12px rgba(108, 78, 217, 0.4); 
+}
+
+.btn_next:hover {
+    background-color: var(--primary-darker);
+}
+
+.error_star {
+    color: var(--error-default); 
+
+    margin-left: 4px;
+}
+
+.form_control.error_border,
+.custom-select__trigger.error_border,
+.date-picker-wrapper.error_border {
+    border-color: var(--error-default) ;
+}
+
+.error_text {
+    color: var(--error-default);
+    padding: 4px ;
+    display: none;
+
+}
+
+@media (max-width: 768px) {
+  
+    .form_card {
+        padding: 35px 40px;
+    }
+
+    .col_item, .col_small, .half_width {
+        width: 100% ;
+        flex: none ;
+    }
+
+   
+    .action_buttons {
+        gap: 10px; 
+    }
+
+    .btn {
+        width: 48%; 
+        padding: 12px 0; 
+        text-align: center; 
+    }
+    .page_title {
+    color: var(--primary-text-header);
+    margin-bottom: 25px;
+    margin-left: 20px;
+    padding-top: 4rem;
+}
+.main_container {
+    width: 100%;
+    padding: 35px;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+}

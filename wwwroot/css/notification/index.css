@@ -1,0 +1,139 @@
+.page {
+    background: transparent;
+    position: relative;
+    margin: 0;
+    width: 100%;
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    padding-top: 4rem;
+}
+
+.feed-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    max-width: 1000px;
+    margin: 0px auto;
+
+    padding: 0rem 2rem 2rem 2rem;
+}
+
+.card-post:hover {
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+.description-noti {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    height: fit-content;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.notify {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    color: var(--primary-text);
+    }
+
+.notify-msg {
+    min-width: 0;
+    width: 100%;
+}
+
+.notify-msg {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.notify-msg.Approved {
+    color: var(--success-default);
+}
+
+.notify-msg.Rejected {
+    color: var(--error-default);
+}
+
+.event-header-noti {
+    margin: 2rem 0 0 0;
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+}
+
+h1 {
+    margin: 1.5rem 0 0 0 !important;
+}
+
+.readall {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: inherit;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.2rem 0 0 0 !important;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    border: none;
+
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+
+    box-sizing: content-box;
+
+    background: #614EB2;
+    color: white;
+}
+
+.readall:hover {
+    background: var(--primary-darker);
+}
+
+@media (max-width:1100px) {
+    .page {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .feed-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 4rem 8rem 1.5rem 8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .page {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    
+    .feed-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 4rem 8rem 1.5rem 8rem;
+    }
+
+}

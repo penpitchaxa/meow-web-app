@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Upload Profile Image";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Account/upload.css" asp-append-version="true" />
+}
+
+<div class="register-container">
+    <div class="auth-card">
+        <h1>Upload profile</h1>
+
+        <form asp-action="UploadProfileImage" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <h3>Upload your profile picture</h3>
+                <div class="drop-zone" id="dropZone">
+                    <input type="file" name="file" id="fileInput" accept="image/png, image/jpeg" hidden />
+                    
+                    <div class="drop-zone-default" id="dropDefault">
+                        <img src="~/assets/icon/upload-cloud.svg" alt="upload" class="upload-icon" />
+                        <p>Drag & Drop or <span class="choose-file" onclick="document.getElementById('fileInput').click()">Choose file</span> to upload</p>
+                        <p class="file-hint">png, jpeg</p>
+                    </div>
+
+                    <div class="drop-zone-preview" id="dropPreview" style="display:none;">
+                        <button type="button" class="remove-image" id="removeImage">✕</button>
+                        <img id="previewImg" src="" alt="Preview" class="preview-image" />
+                    </div>
+                </div>
+            </div>
+
+            <div asp-validation-summary="All" class="field-error"></div>
+
+            <div class="form-actions">
+                <button type="submit" class="auth-button next-button">Done</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Account/upload.js" asp-append-version="true"></script>
+}

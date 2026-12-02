@@ -1,0 +1,193 @@
+.date-picker-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.date-picker-wrapper:focus-within {
+    border-color: var(--primary-default);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+.date-picker-wrapper.input-error {
+    border-color: var(--error-default) !important;
+}
+
+#birthDay {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 1em;
+}
+#activity_date {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 1em;
+}
+#signup_deadline {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 1em;
+}
+
+
+
+.calendar {
+    display: none;
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 280px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    z-index: 999;
+    padding: 12px;
+    border: 1.5px solid #c9bef5; 
+}
+
+.calendar.open {
+    display: block;
+}
+
+.cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cal-header button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #333;
+}
+
+.cal-header button:hover {
+    background: #f0f0f0;
+}
+
+.cal-header span {
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cal-header span:hover {
+    color: var(--primary-default);
+}
+
+.cal-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.cal-days button {
+    background: none;
+    border: none;
+    padding: 7px 0;
+    border-radius: 0.5rem;
+    font-size: 13px;
+    cursor: pointer;
+    color: #333;
+    transition: background 0.15s;
+}
+
+.cal-days button:hover:not(:disabled) {
+    background: #f0eeff;
+}
+
+.cal-days button.today {
+    color: var(--primary-default);
+    font-weight: 700;
+}
+
+.cal-days button.selected {
+    background: var(--primary-default);
+    color: #fff;
+}
+
+.cal-days button.other-month {
+    color: #ccc;
+}
+
+/* Disabled / out of range days */
+.cal-days button.disabled,
+.cal-days button:disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    background: none;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.cal-month-year-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.cal-month-year-grid button {
+    background: none;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.cal-month-year-grid button:hover{
+    background: #f0eeff;
+    color: var(--primary-default);
+    border-color: #c9bef5;
+}
+.cal-month-year-grid button.selected {
+    background: var(--primary-default);
+    color: #fff;
+    border-color: var(--primary-default);
+}
+
+.cal-year-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.cal-year-nav button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.cal-year-nav button:hover {
+    background: #f0f0f0;
+}

@@ -1,0 +1,150 @@
+@model WebApp_Meow_MeetNewFriends.Models.ViewModels.CreateActivityViewModel
+
+@{
+    ViewData["Title"] = "Upload Picture";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/create_activity/create_activity.css">
+    <link rel="stylesheet" href="~/css/create_activity/create_activity_add_pic.css">
+    
+    <style>
+        
+        .upload_box {
+            transition: all 0.3s ease; 
+            position: relative;
+        }
+        .upload_box.drag-over {
+            background-color: #e6e0ff; 
+            border: 2px dashed #6C4ED9;
+            transform: scale(1.02); 
+        }
+        
+    
+      .btn_remove_image {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--primary-default);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 0.85em;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+    </style>
+}
+
+<div class="main_container">
+    <h1 class="page_title">Upload picture</h1>
+    
+    <div class="form_card upload_card">
+        
+        <form asp-action="UploadPicture" asp-controller="Activity" method="post" enctype="multipart/form-data">
+         
+            <input type="hidden" name="id" value="@ViewBag.ActivityId" />
+            
+            <h2 class="upload_title" style="text-align: center; margin-bottom: 20px; color: var(--primary-text-header);">Upload your activity picture</h2>
+            
+            <label for="file_upload" class="upload_box" id="drop_zone">
+                <img id="image_preview" src="" alt="Image Preview" style="display: none; width: 250px; height: 250px; object-fit: cover; border-radius: 10px;">
+                
+                <div id="upload_text_area" style="text-align: center;">
+                    <p class="upload_text">Drag & Drop or <span class="highlight_text">Choose file</span> to upload</p>
+                    <p class="highlight_text">png, jpeg</p>
+                </div>
+
+                <input type="file" id="file_upload" name="CoverImage" class="hidden_file_input" accept="image/png, image/jpeg" style="display: none;">
+                
+                <button type="button" class="btn_remove_image">X</button>
+            </label>
+            
+            <div class="action_buttons" style="margin-top: 20px;">
+                <button type="submit" class="btn btn_next" id="btn_create" style="width: 100%;">Done</button>
+            </div>
+
+        </form>
+
+    </div> 
+</div>
+
+@section Scripts {
+    <script>
+        const fileUpload = document.getElementById('file_upload');
+        const imagePreview = document.getElementById('image_preview');
+        const uploadTextArea = document.getElementById('upload_text_area');
+        const dropZone = document.getElementById('drop_zone'); 
+        const removeBtn = document.querySelector('.btn_remove_image');
+
+       
+        function handleFilePreview(file) {
+            if (file) {
+             
+                if (!file.type.match('image.*')) {
+                    alert('Please upload only PNG or JPEG files.');
+                    return;
+                }
+
+                const imageUrl = URL.createObjectURL(file);
+                imagePreview.src = imageUrl;
+                imagePreview.style.display = 'block';
+                uploadTextArea.style.display = 'none';
+                removeBtn.style.display = 'flex'; 
+            } else {
+                imagePreview.src = '';
+                imagePreview.style.display = 'none';
+                uploadTextArea.style.display = 'block';
+                removeBtn.style.display = 'none';
+            }
+        }
+
+        
+        fileUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0]; 
+            handleFilePreview(file);
+        });
+
+      
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over'); 
+
+           
+            if (e.dataTransfer.files.length > 0) {
+                const droppedFile = e.dataTransfer.files[0];
+                
+               
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(droppedFile);
+                fileUpload.files = dataTransfer.files;
+
+                handleFilePreview(droppedFile);
+            }
+        });
+
+       
+        removeBtn.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            fileUpload.value = "";
+            handleFilePreview(null); 
+        });
+
+    </script>
+}
